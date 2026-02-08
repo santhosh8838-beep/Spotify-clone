@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Spotify – Sign up</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+  background:#121212;
+  color:white;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.signup-container{
+  width:420px;
+  text-align:center;
+}
+
+.logo{
+  font-size:40px;
+  margin-bottom:20px;
+}
+
+h1{
+  font-size:32px;
+  margin-bottom:30px;
+}
+
+.input-group{
+  text-align:left;
+  margin-bottom:12px;
+}
+
+label{
+  font-size:14px;
+  margin-bottom:6px;
+  display:block;
+}
+
+input{
+  width:100%;
+  padding:14px;
+  border-radius:5px;
+  border:1px solid #555;
+  background:#121212;
+  color:white;
+  font-size:16px;
+}
+
+.phone-link{
+  display:inline-block;
+  margin:10px 0 25px;
+  color:#1ed760;
+  font-size:14px;
+  text-decoration:none;
+}
+
+.next-btn{
+  width:100%;
+  background:#1ed760;
+  color:black;
+  border:none;
+  padding:14px;
+  border-radius:30px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-bottom:20px;
+  opacity:0.5;
+}
+
+.next-btn:enabled{
+  opacity:1;
+}
+
+.next-btn:disabled{
+  cursor:not-allowed;
+}
+
+.or{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#aaa;
+  margin-bottom:20px;
+}
+
+.or::before,
+.or::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:#333;
+}
+
+.social-btn{
+  width:100%;
+  padding:12px;
+  border-radius:30px;
+  border:1px solid #777;
+  background:transparent;
+  color:white;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-bottom:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+}
+
+.footer{
+  margin-top:30px;
+  font-size:14px;
+  color:#aaa;
+}
+
+.footer a{
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="signup-container">
+
+  <div class="logo">
+    <i class="fab fa-spotify"></i>
+  </div>
+
+  <h1>Sign up to<br>start listening</h1>
+
+  <div class="input-group">
+    <label>Email address</label>
+    <input type="email" id="email" placeholder="name@domain.com" required>
+  </div>
+
+  <div class="input-group">
+    <label>Password</label>
+    <input type="password" id="password" placeholder="Password" required>
+  </div>
+
+  <a href="#" class="phone-link">Use phone number instead.</a>
+
+  <button class="next-btn" id="nextBtn" disabled>Next</button>
+
+  <div class="or">or</div>
+
+  <button class="social-btn">
+    <i class="fa-brands fa-google"></i>
+    Sign up with Google
+  </button>
+
+  <button class="social-btn">
+    <i class="fa-brands fa-apple"></i>
+    Sign up with Apple
+  </button>
+
+  <div class="footer">
+    Already have an account?
+    <a href="#">Log in</a>
+  </div>
+
+</div>
+
+<script>
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+const nextBtn = document.getElementById("nextBtn");
+
+function validateForm(){
+  if(emailInput.checkValidity() && passwordInput.value.length >= 6){
+    nextBtn.disabled = false;
+  }else{
+    nextBtn.disabled = true;
+  }
+}
+
+emailInput.addEventListener("input", validateForm);
+passwordInput.addEventListener("input", validateForm);
+
+nextBtn.addEventListener("click", () => {
+  // redirect to Spotify Web Player page
+  window.location.href = "Index.html"; // change name if needed
+});
+</script>
+
+</body>
+</html>

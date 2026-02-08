@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Spotify – Music for everyone</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+  background: #000;
+  font-family: Arial, sans-serif;
+}
+
+.navbar {
+  background: #000;
+}
+
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  background: radial-gradient(circle at top, #1db954, #000);
+}
+
+.features {
+  padding: 80px 0;
+  background: #111;
+}
+
+.icon {
+  font-size: 50px;
+  color: #1db954;
+  margin-bottom: 15px;
+}
+
+.discover {
+  padding: 80px 0;
+  background: #000;
+}
+
+.spotify-card {
+  padding: 40px;
+  border-radius: 20px;
+  color: #fff;
+  min-height: 200px;
+}
+
+.orange { background: #e55300; }
+.green { background: #608a00; }
+.purple { background: #7356ff; }
+
+.plans {
+  padding: 80px 0;
+  background: #111;
+}
+
+.plan-card {
+  background: #000;
+  border-radius: 15px;
+  padding: 30px;
+  margin-bottom: 20px;
+}
+
+.highlight {
+  border: 2px solid #1db954;
+}
+
+.footer {
+  padding: 20px;
+  background: #000;
+  font-size: 14px;
+}
+
+
+/* TOP BAR */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 30px;
+  background: #121212;
+}
+
+.search {
+  background: #242424;
+  padding: 8px 15px;
+  border-radius: 20px;
+}
+
+.search input {
+  background: none;
+  border: none;
+  color: #fff;
+  outline: none;
+}
+
+.auth span {
+  margin-right: 15px;
+  color: #b3b3b3;
+}
+.auth a{
+    text-decoration: none;
+}
+
+.auth .login {
+  background: #fff;
+  border: none;
+  padding: 6px 15px;
+  border-radius: 20px;
+}
+
+
+  </style>
+</head>
+<body>
+
+    <!-- TOP BAR -->
+   <div class="topbar">
+  <div class="search">
+    <i class="fas fa-search"></i>
+    <input type="text" placeholder="What do you want to play?">
+  </div>
+
+  <div class="auth">
+    <span><a href="./preemium.html">Premium</a></span>
+    <span><a href="./suport.html">Support</a></span>
+    <span><a href="./downlode.html">Download</a></span>
+    <button class="login"><a href="./login.htm">Log in</a></button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero text-center text-white">
+  <div class="container">
+    <h1 class="display-4 fw-bold">The ultimate home for music</h1>
+    <p class="lead mt-3">Millions of songs. No credit card needed.</p>
+    <button class="btn btn-success btn-lg mt-4">Get Spotify Free</button>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features text-white text-center">
+  <div class="container">
+    <h2 class="fw-bold mb-5">Why Spotify?</h2>
+    <div class="row">
+      <div class="col-md-3">
+        <i class="fas fa-music icon"></i>
+        <h5>Play your favorites</h5>
+        <p>Listen to the songs you love.</p>
+      </div>
+      <div class="col-md-3">
+        <i class="fas fa-bolt icon"></i>
+        <h5>Discover music</h5>
+        <p>Find new tracks every day.</p>
+      </div>
+      <div class="col-md-3">
+        <i class="fas fa-mobile icon"></i>
+        <h5>Mobile friendly</h5>
+        <p>Listen anywhere anytime.</p>
+      </div>
+      <div class="col-md-3">
+        <i class="fas fa-heart icon"></i>
+        <h5>Love playlists</h5>
+        <p>Create your own playlists.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARDS -->
+<section class="discover">
+  <div class="container text-center text-white">
+    <h2 class="fw-bold mb-5">Fresh ways to discover music</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card spotify-card orange">
+          <h4>Watch</h4>
+          <p>Listen with instant tap</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card spotify-card green">
+          <h4>Your Wrapped</h4>
+          <p>End of the year highlights</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card spotify-card purple">
+          <h4>Playlists</h4>
+          <p>Match your mood</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section class="plans text-white text-center">
+  <div class="container">
+    <h2 class="fw-bold mb-5">The world is listening</h2>
+    <div class="row">
+      <div class="col-md-4">
+        <div class="plan-card">
+          <h4>Free</h4>
+          <p>₹0 / month</p>
+          <button class="btn btn-outline-light">Try Free</button>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="plan-card highlight">
+          <h4>Premium</h4>
+          <p>₹119 / month</p>
+          <button class="btn btn-success">Get Premium</button>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="plan-card">
+          <h4>Student</h4>
+          <p>₹59 / month</p>
+          <button class="btn btn-outline-light">Get Student</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer text-center text-white">
+  <p>© 2026 Spotify Clone | Frontend Practice</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

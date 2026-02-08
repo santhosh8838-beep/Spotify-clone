@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Spotify Support</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+<style>
+ body {
+  background: #000;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* HERO */
+.support-hero {
+  padding: 70px 20px;
+  background: radial-gradient(circle at top, #1db95433, #000);
+}
+
+.support-hero h1 {
+  font-size: 48px;
+  font-weight: bold;
+}
+
+/* SEARCH */
+.search-box {
+  max-width: 600px;
+  margin-top: 30px;
+  background: #121212;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.search-tabs button {
+  background: none;
+  border: none;
+  color: #b3b3b3;
+  margin-right: 10px;
+}
+
+.search-tabs .active {
+  color: #1db954;
+  font-weight: bold;
+}
+
+.search-input {
+  display: flex;
+  background: #000;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+.search-input input {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 12px;
+  color: #fff;
+}
+
+.search-input button {
+  background: #1db954;
+  border: none;
+  padding: 0 20px;
+}
+
+.ai-note {
+  font-size: 12px;
+  color: #999;
+  margin-top: 10px;
+}
+
+/* HELP */
+.help-section {
+  padding: 50px 0;
+}
+
+.accordion-item {
+  border-bottom: 1px solid #333;
+}
+
+.accordion-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  color: #1db954;
+  padding: 15px;
+  text-align: left;
+  background-color: #000;
+}
+
+.accordion-content {
+  display: none;
+  padding: 0 15px 15px;
+  color: #ccc;
+}
+
+/* QUICK HELP */
+.quick-help {
+  background: #222;
+  padding: 40px 0;
+}
+
+.quick-help ul {
+  list-style: none;
+  padding: 0;
+}
+
+.quick-help li {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #444;
+}
+
+/* COMMUNITY */
+.community {
+  padding: 80px 20px;
+  background: #000;
+}
+
+/* FOOTER */
+.footer {
+  background: #000;
+  padding: 50px 0;
+  color: #b3b3b3;
+}
+
+.footer h6 {
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+/* TOP BAR */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 30px;
+  background: #121212;
+}
+
+.search {
+  background: #242424;
+  padding: 8px 15px;
+  border-radius: 20px;
+}
+
+.search input {
+  background: none;
+  border: none;
+  color: #fff;
+  outline: none;
+}
+
+.auth span {
+  margin-right: 15px;
+  color: #b3b3b3;
+}
+.auth a{
+    text-decoration: none;
+}
+
+.auth .login {
+  background: #fff;
+  border: none;
+  padding: 6px 15px;
+  border-radius: 20px;
+}
+
+
+</style>
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+   <div class="topbar">
+  <div class="search">
+    <i class="fas fa-search"></i>
+    <input type="text" placeholder="What do you want to play?">
+  </div>
+
+  <div class="auth">
+    <span><a href="./preemium.html">Premium</a></span>
+    <span><a href="./suport.html">Support</a></span>
+    <span><a href="./downlode.html">Download</a></span>
+    <button class="login"><a href="./login.htm">Log in</a></button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="support-hero text-center">
+  <h1>Spotify Support</h1>
+
+  <div class="search-box mx-auto">
+    <div class="search-tabs">
+      <button class="active">Search with AI</button>
+      <button>Basic Search</button>
+    </div>
+
+    <div class="search-input">
+      <input type="text" placeholder="Ask a question or describe your issue">
+      <button><i class="fas fa-arrow-right"></i></button>
+    </div>
+
+    <p class="ai-note">You’re engaging with an AI-powered tool.</p>
+  </div>
+</section>
+
+<!-- HELP ARTICLES -->
+<section class="container help-section">
+  <h4>Browse help articles</h4>
+
+  <div class="accordion" id="helpAccordion">
+
+    <div class="accordion-item">
+      <button class="accordion-btn">Payments & billing</button>
+      <div class="accordion-content">Payment issues, refunds, invoices</div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-btn">Manage your account</button>
+      <div class="accordion-content">Profile, password, settings</div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-btn">Premium plans</button>
+      <div class="accordion-content">Plans, upgrades, cancellations</div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-btn">In-app features</button>
+      <div class="accordion-content">Playlists, downloads, lyrics</div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-btn">Devices & troubleshooting</button>
+      <div class="accordion-content">Device connection issues</div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-btn">Safety & privacy</button>
+      <div class="accordion-content">Security, privacy controls</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- QUICK HELP -->
+<section class="quick-help">
+  <div class="container">
+    <h4>Quick help</h4>
+    <ul>
+      <li>Can't log in to Spotify <span>›</span></li>
+      <li>Failed payment help <span>›</span></li>
+      <li>Charged too much <span>›</span></li>
+      <li>Invite or remove Family plan members <span>›</span></li>
+      <li>How to change your payment details <span>›</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="community text-center">
+  <h2>Visit our Community</h2>
+  <p>Have questions? Find answers from our worldwide Community of expert fans!</p>
+  <button class="btn btn-success rounded-pill px-4">Go to Community</button>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="row">
+
+      <div class="col-md-3">
+        <h6>Company</h6>
+        <p>About</p>
+        <p>Jobs</p>
+        <p>For the Record</p>
+      </div>
+
+      <div class="col-md-3">
+        <h6>Communities</h6>
+        <p>For Artists</p>
+        <p>Developers</p>
+        <p>Advertising</p>
+        <p>Investors</p>
+      </div>
+
+      <div class="col-md-3">
+        <h6>Useful Links</h6>
+        <p>Support</p>
+        <p>Web Player</p>
+        <p>Free Mobile App</p>
+        <p>Contact Spotify</p>
+      </div>
+
+      <div class="col-md-3">
+        <h6>Spotify Plans</h6>
+        <p>Premium Lite</p>
+        <p>Premium Standard</p>
+        <p>Premium Platinum</p>
+        <p>Premium Student</p>
+      </div>
+
+    </div>
+
+    <hr>
+    <p class="text-center small">© 2026 Spotify AB</p>
+  </div>
+</footer>
+
+<script src="script.js">document.querySelectorAll(".accordion-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const content = btn.nextElementSibling;
+    content.style.display =
+      content.style.display === "block" ? "none" : "block";
+  });
+});
+</script>
+</body>
+</html>

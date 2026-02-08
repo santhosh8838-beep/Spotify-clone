@@ -1,0 +1,343 @@
+   * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #000;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.app {
+  display: flex;
+  height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 260px;
+  background: #000;
+  padding: 20px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 25px;
+}
+
+.menu li {
+  list-style: none;
+  padding: 10px 0;
+  cursor: pointer;
+  color: #b3b3b3;
+    list-style: none;
+
+}
+.menu a{
+  text-decoration: none;
+  color: #9e9a9aef;
+}
+
+.menu li.active,
+.menu li:hover {
+  color: #fff;
+}
+
+.playlist-box {
+  background: #121212;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 15px;
+}
+
+.playlist-box button {
+  background: #fff;
+  color: #000;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 20px;
+  margin-top: 10px;
+}
+
+/* MAIN */
+.main {
+  flex: 1;
+  background: linear-gradient(#1c1c1c, #000);
+  overflow-y: auto;
+}
+
+/* TOP BAR */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 30px;
+  background: #121212;
+}
+
+.search {
+  background: #242424;
+  padding: 8px 15px;
+  border-radius: 20px;
+}
+
+.search input {
+  background: none;
+  border: none;
+  color: #fff;
+  outline: none;
+}
+
+.auth span {
+  margin-right: 15px;
+  color: #b3b3b3;
+}
+.auth a{
+    text-decoration: none;
+}
+
+.auth .login {
+  background: #fff;
+  border: none;
+  padding: 6px 15px;
+  border-radius: 20px;
+}
+
+/* SECTIONS */
+section {
+  padding: 20px 30px;
+}
+
+.row-scroll {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  align-items: center;
+}
+
+.card-song {
+ width: 15%;
+    /* min-width: 160px; */
+  /* background: #181818; */
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.card-song img {
+  width: 100%;
+  border-radius: 5px;
+  padding: 0px;
+  height: 100;
+}
+
+.card-song:hover {
+  background: #282828;
+
+}
+
+/* ARTISTS */
+.artist-card {
+  min-width: 160px;
+  text-align: center;
+}
+
+.artist-card img {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+}
+
+/* FOOTER */
+footer {
+  padding: 30px;
+  color: #777;
+  text-align: center;
+}
+
+.sect-3{
+  display: flex;
+  gap: 20px;
+}
+
+
+/* MOBILE VIEW */
+@media (max-width: 768px) {
+
+  /* App layout */
+  .app {
+    flex-direction: column;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    padding: 10px;
+  }
+
+  .menu {
+    display: flex;
+    justify-content: space-around;
+  }
+
+  .playlist-box {
+    display: none; /* hide extra boxes on mobile */
+  }
+
+  /* Main section */
+  .main {
+    width: 100%;
+    padding: 10px;
+  }
+
+  /* Top bar */
+  .topbar {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .search {
+    width: 100%;
+  }
+
+  .search input {
+    width: 100%;
+  }
+
+  .auth {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  /* Horizontal scroll cards */
+  .row-scroll {
+    overflow-x: auto;
+    display: flex;
+    gap: 12px;
+  }
+
+  .card-song {
+    min-width: 140px;
+  }
+
+  .card-song img {
+    width: 100%;
+    border-radius: 8px;
+  }
+
+  /* Artist cards */
+  .artist-card {
+    min-width: 120px;
+    text-align: center;
+  }
+
+  .artist-card img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    font-size: 12px;
+    padding: 10px;
+  }
+
+  /* Section 3 grid fix */
+  .sect-3 {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+}
+/* TOPBAR BASE */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  background: #000;
+}
+
+/* SEARCH */
+.search {
+  display: flex;
+  align-items: center;
+  background: #222;
+  padding: 6px 12px;
+  border-radius: 20px;
+  gap: 10px;
+}
+
+.search input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  width: 260px;
+}
+
+/* AUTH */
+.auth {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.auth span a {
+  color: #aaa;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.auth span a:hover {
+  color: white;
+}
+
+.login {
+  background: white;
+  color: black;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+.login a {
+  color: black;
+  text-decoration: none;
+}
+
+/* ---------------- MOBILE VIEW ---------------- */
+
+@media (max-width: 768px) {
+
+  .topbar {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .search {
+    width: 100%;
+  }
+
+  .search input {
+    width: 100%;
+  }
+
+  /* hide text links */
+  .auth span {
+    display: none;
+  }
+
+  .login {
+    background: #1db954;
+    color: black;
+  }
+}

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Thalapathy Kacheri</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: black;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+/* ===== MAIN AREA ===== */
+.main {
+  min-height: 100vh;
+  padding-bottom: 110px;
+  background: linear-gradient(to bottom, #bad6c3, #d63131);
+  padding: 100px;
+  padding-left: 250px;
+}
+
+/* HEADER */
+.song-header {
+  display: flex;
+  gap: 30px;
+  padding: 40px;
+  align-items: flex-end;
+}
+
+.song-header img {
+  width: 250px;
+  border-radius: 6px;
+}
+
+/* ACTIONS */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 40px 25px;
+}
+
+.play-big {
+  background: #1db954;
+  border: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+#saveSong {
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* PLAYER */
+.player {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 95px;
+  background: #000;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  justify-content: space-between;
+}
+
+/* LEFT */
+.player-left {
+  width: 30%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.player-left img {
+  width: 55px;
+  border-radius: 4px;
+}
+
+/* CENTER */
+.player-center {
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 15px;
+}
+
+.circle {
+  width: 36px;
+  height: 36px;
+  background: white;
+  color: black;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* PROGRESS */
+.progress-area {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.progress-area input {
+  flex: 1;
+}
+
+/* RIGHT */
+.player-right {
+  width: 20%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+}
+
+audio { display: none; }
+
+/* ================= MOBILE RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+
+  .main {
+    padding: 20px;
+    padding-bottom: 130px;
+  }
+
+  .song-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .song-header img {
+    width: 180px;
+  }
+
+  .actions {
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .player {
+    flex-direction: column;
+    height: auto;
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .player-left,
+  .player-center,
+  .player-right {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .player-left {
+    justify-content: center;
+  }
+
+  .player-right {
+    justify-content: center;
+  }
+
+  .controls {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .play-big {
+    width: 50px;
+    height: 50px;
+    font-size: 18px;
+  }
+
+  #saveSong {
+    font-size: 22px;
+  }
+
+  .song-header img {
+    width: 150px;
+  }
+
+  .player-left img {
+    width: 45px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="main">
+
+  <div class="song-header">
+    <img src="https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/43/41/38/434138e5-8ebf-9e29-e021-1b91dd208838/840214417849.png/800x800cc.jpg">
+    <div>
+      <small>Song</small>
+      <h1>Jee Liya</h1>
+      <p>Anirudh Ravichander</p>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="play-big" id="mainPlay">
+      <i class="fa fa-play"></i>
+    </button>
+    <i class="fa fa-plus-circle" id="saveSong"></i>
+  </div>
+
+</div>
+
+<!-- PLAYER -->
+<div class="player">
+
+  <div class="player-left">
+    <img id="playerImg" src="https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/43/41/38/434138e5-8ebf-9e29-e021-1b91dd208838/840214417849.png/800x800cc.jpg">
+    <div>
+      <h6 id="playerTitle">Jee Liya</h6>
+      <p id="playerArtist">Anirudh Ravichander</p>
+    </div>
+  </div>
+
+  <div class="player-center">
+    <div class="controls">
+      <i class="fa fa-random"></i>
+      <i class="fa fa-backward"></i>
+      <div class="circle" id="playBtn">
+        <i class="fa fa-play"></i>
+      </div>
+      <i class="fa fa-forward"></i>
+      <i class="fa fa-repeat"></i>
+    </div>
+
+    <div class="progress-area">
+      <span id="currentTime">0:00</span>
+      <input type="range" min="0" value="0" id="progress">
+      <span id="duration">0:00</span>
+    </div>
+  </div>
+
+  <div class="player-right">
+    <i class="fa fa-volume-up"></i>
+    <input type="range" id="volume" min="0" max="1" step="0.01" value="1">
+  </div>
+
+</div>
+
+<audio id="audio">
+  <source src="./audio/aud1.mpeg" type="audio/mpeg">
+</audio>
+
+<script>
+const audio = document.getElementById("audio");
+const playBtn = document.getElementById("playBtn");
+const mainPlay = document.getElementById("mainPlay");
+const saveBtn = document.getElementById("saveSong");
+
+const progress = document.getElementById("progress");
+const currentTimeEl = document.getElementById("currentTime");
+const durationEl = document.getElementById("duration");
+const volume = document.getElementById("volume");
+
+let playing = false;
+
+function togglePlay() {
+  if (!playing) {
+    audio.play();
+    playing = true;
+    playBtn.innerHTML = mainPlay.innerHTML = '<i class="fa fa-pause"></i>';
+  } else {
+    audio.pause();
+    playing = false;
+    playBtn.innerHTML = mainPlay.innerHTML = '<i class="fa fa-play"></i>';
+  }
+}
+
+playBtn.onclick = togglePlay;
+mainPlay.onclick = togglePlay;
+
+audio.addEventListener("loadedmetadata", () => {
+  progress.max = Math.floor(audio.duration);
+  durationEl.textContent = formatTime(audio.duration);
+});
+
+audio.addEventListener("timeupdate", () => {
+  progress.value = Math.floor(audio.currentTime);
+  currentTimeEl.textContent = formatTime(audio.currentTime);
+});
+
+progress.addEventListener("input", () => {
+  audio.currentTime = progress.value;
+});
+
+volume.addEventListener("input", () => {
+  audio.volume = volume.value;
+});
+
+saveBtn.onclick = () => {
+  const song = {
+    title: "Jee Liya",
+    artist: "Anirudh Ravichander",
+    image: playerImg.src,
+    audio: "./audio/aud1.mpeg"
+  };
+
+  let library = JSON.parse(localStorage.getItem("library")) || [];
+
+  if (library.some(s => s.title === song.title)) {
+    alert("Song already saved ❤️");
+    return;
+  }
+
+  library.push(song);
+  localStorage.setItem("library", JSON.stringify(library));
+  saveBtn.style.color = "#1db954";
+  alert("Song saved to Library 🎵");
+};
+
+function formatTime(time) {
+  const min = Math.floor(time / 60);
+  const sec = Math.floor(time % 60);
+  return `${min}:${sec < 10 ? "0" + sec : sec}`;
+}
+</script>
+
+</body>
+</html>
